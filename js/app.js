@@ -67,7 +67,15 @@ cards.forEach(function (x) { x.classList.toggle('is-open', x === c); });
 cards.forEach(function (c) {
 if (canHover) c.addEventListener('mouseenter', function () { open(c); });
 c.addEventListener('focusin', function () { open(c); });
-c.addEventListener('click', function () { open(c); });
+c.addEventListener('click', function () {
+open(c);
+if (window.matchMedia('(max-width:700px)').matches) {
+setTimeout(function () {
+var r = c.getBoundingClientRect();
+if (r.top < 8 || r.bottom > innerHeight - 8) c.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}, 700);
+}
+});
 });
 })();
 (function () {
