@@ -187,21 +187,6 @@ dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); 
 dlg.addEventListener('close', function () { root.classList.remove('od-open'); resetIfDone(); });
 })();
 (function () {
-var fab = document.getElementById('fab');
-var hero = document.querySelector('.hero');
-if (!fab || !hero || !('IntersectionObserver' in window)) return;
-var heroSeen = true, hide = new Set();
-function upd() { fab.classList.toggle('show', !heroSeen && hide.size === 0); }
-new IntersectionObserver(function (es) { heroSeen = es[0].isIntersecting; upd(); }, { threshold: 0.12 }).observe(hero);
-var io = new IntersectionObserver(function (es) {
-es.forEach(function (e) { e.isIntersecting ? hide.add(e.target) : hide.delete(e.target); });
-upd();
-}, { threshold: 0.05 });
-['.lang', '.events', '.delivery', '.footer', '.bouquets'].forEach(function (s) {
-var el = document.querySelector(s); if (el) io.observe(el);
-});
-})();
-(function () {
 var dlg = document.getElementById('quote');
 if (!dlg || typeof dlg.showModal !== 'function') return;
 var form = document.getElementById('quote-form');
