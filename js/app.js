@@ -108,10 +108,11 @@ function update() {
 ticking = false;
 var total = sec.offsetHeight - window.innerHeight;
 var p = reduce || total <= 0 ? 1 : Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / total));
-draw(Math.round(p * (N - 1)));
+var pa = Math.min(1, p / 0.7);
+draw(Math.round(pa * (N - 1)));
 var on = -1;
 items.forEach(function (el, k) {
-var show = reduce || p >= 0.04 + k * 0.2;
+var show = reduce || pa >= 0.04 + k * 0.2;
 el.classList.toggle('is-on', show);
 if (show) on = k;
 });
