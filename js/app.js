@@ -3,7 +3,6 @@ var form = document.getElementById('order-form');
 var thanks = document.getElementById('thanks');
 var err = document.getElementById('form-error');
 var bouquet = document.getElementById('bouquet');
-var sticky = document.getElementById('sticky');
 document.querySelectorAll('.pick').forEach(function (b) {
 b.addEventListener('click', function () {
 var name = b.getAttribute('data-bouquet');
@@ -41,14 +40,7 @@ form.hidden = false;
 thanks.hidden = true;
 form.querySelector('select').focus();
 });
-var hideEls = [document.getElementById('order'), document.querySelector('.hero'), document.getElementById('bouquets'), document.querySelector('.lang'), document.getElementById('delivery'), document.querySelector('.footer'), document.getElementById('events')];
-var visible = new Set();
 if ('IntersectionObserver' in window) {
-var io = new IntersectionObserver(function (entries) {
-entries.forEach(function (en) { en.isIntersecting ? visible.add(en.target) : visible.delete(en.target); });
-sticky.classList.toggle('hide', visible.size > 0);
-}, { threshold: 0.2 });
-hideEls.forEach(function (el) { io.observe(el); });
 var rv = new IntersectionObserver(function (entries) {
 entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); rv.unobserve(en.target); } });
 }, { threshold: 0.12 });
